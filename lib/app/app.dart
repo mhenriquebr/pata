@@ -62,8 +62,7 @@ class _AppRouterHost extends StatefulWidget {
 }
 
 class _AppRouterHostState extends State<_AppRouterHost> {
-  late final GoRouter _router =
-      buildAppRouter(context.read<AuthProvider>());
+  late final GoRouter _router = buildAppRouter(context.read<AuthProvider>());
 
   @override
   Widget build(BuildContext context) {

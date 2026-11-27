@@ -217,7 +217,8 @@ class _PetFormScreenState extends State<PetFormScreen> {
                     (PetSex sex) => ButtonSegment<PetSex>(
                       value: sex,
                       label: Text(sex.label),
-                      icon: Icon(sex == PetSex.male ? Icons.male : Icons.female),
+                      icon:
+                          Icon(sex == PetSex.male ? Icons.male : Icons.female),
                     ),
                   )
                   .toList(),

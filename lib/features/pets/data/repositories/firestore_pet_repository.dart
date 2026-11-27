@@ -48,7 +48,8 @@ class FirestorePetRepository implements PetRepository {
       return pets;
     }).transform(
       StreamTransformer<List<Pet>, List<Pet>>.fromHandlers(
-        handleError: (Object error, StackTrace stack, EventSink<List<Pet>> sink) {
+        handleError:
+            (Object error, StackTrace stack, EventSink<List<Pet>> sink) {
           sink.addError(_toFailure(error));
         },
       ),
