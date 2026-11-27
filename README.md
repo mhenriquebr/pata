@@ -2,17 +2,17 @@
 
 Aplicativo que conecta o órgão fictício de proteção animal Pata a pessoas interessadas em adotar: de um lado, facilita o cadastro e a gestão dos cães e gatos disponíveis pelos responsáveis do órgão; do outro, ajuda quem quer adotar a encontrar e conhecer esses animais — funcionando como um pequeno marketplace de adoção.
 
-Projeto da disciplina Desenvolvimento Móvel (Faculdade Serra Dourada, prof. Guibson Krause). Este repositório já passou por três entregas: Trabalho 1 (base Flutter), Trabalho 2 (autenticação com Firebase) e Trabalho 3 (Cloud Firestore e CRUD por usuário).
+Projeto da disciplina Desenvolvimento Móvel (Faculdade Serra Dourada, prof. Guibson Krause). Este repositório reúne as quatro entregas do semestre: Trabalho 1 (base Flutter), Trabalho 2 (autenticação com Firebase), Trabalho 3 (Cloud Firestore e CRUD por usuário) e Trabalho 4 (versão final).
 
 ## Objetivo do aplicativo
 
-A visão completa do produto é servir um órgão fictício de proteção animal (Pata): centralizar o cadastro dos cães e gatos recolhidos/disponíveis e permitir que qualquer pessoa consulte quais animais estão disponíveis para adoção, como um pequeno "marketplace" de adoção. O app terá dois perfis de uso: responsáveis pelo órgão, que cadastram e mantêm os dados dos animais, e adotantes, que apenas consultam os animais disponíveis.
+A visão completa do produto é servir um órgão fictício de proteção animal (Pata): centralizar o cadastro dos cães e gatos recolhidos/disponíveis e permitir que qualquer pessoa consulte quais animais estão disponíveis para adoção, como um pequeno "marketplace" de adoção. O produto completo teria dois perfis de uso: responsáveis pelo órgão, que cadastram e mantêm os dados dos animais, e adotantes, que apenas consultam os animais disponíveis.
 
-No Trabalho 1, como contas de usuário ainda não faziam parte do escopo, o app implementou só a base do cadastro (a parte usada pelo perfil responsável): cadastrar, listar, ver detalhes e excluir animais. No Trabalho 2, essa base ganhou autenticação de verdade com Firebase Authentication: o app já distingue quem está autenticado de quem não está, e as telas internas ficaram protegidas. No Trabalho 3, os pets passaram a ser salvos no Cloud Firestore, vinculados à conta de cada usuário. A diferenciação entre os dois perfis (responsável x adotante) fica para o Trabalho 4.
+No Trabalho 1, como contas de usuário ainda não faziam parte do escopo, o app implementou só a base do cadastro (a parte usada pelo perfil responsável): cadastrar, listar, ver detalhes e excluir animais. No Trabalho 2, essa base ganhou autenticação de verdade com Firebase Authentication: o app já distingue quem está autenticado de quem não está, e as telas internas ficaram protegidas. No Trabalho 3, os pets passaram a ser salvos no Cloud Firestore, vinculados à conta de cada usuário. A diferenciação entre os dois perfis (responsável x adotante) é uma evolução futura (veja "Evoluções futuras").
 
 ## Tema/domínio escolhido
 
-Gerenciador de cuidados com pets. Entidade principal: Pet. Nesta etapa, o cadastro é restrito a cães e gatos.
+Gerenciador de cadastro de pets para adoção. Entidade principal: Pet. Nesta etapa, o cadastro é restrito a cães e gatos.
 
 ## Funcionalidades implementadas desde o Trabalho 1
 
@@ -62,6 +62,10 @@ Campos: name, species (dog/cat), sex (male/female), breed, birthDate (Timestamp)
 
 - Com duas contas, cada uma vê apenas os próprios pets;
 - No Simulador de regras do Firebase, a leitura de `/users/{UID da conta A}/pets/...` com o UID da conta B é negada e com o UID da conta A é permitida.
+
+## Versão final (Trabalho 4)
+
+Consolidação dos três trabalhos em um único aplicativo, revisão do código (`dart format`, `flutter analyze` e `flutter test`) e documentação final. Nenhum recurso fora do enunciado foi acrescentado.
 
 ## Tecnologias utilizadas
 
@@ -166,12 +170,14 @@ Para rodar os testes:
 
 ![Isolamento: acesso permitido](docs/screenshots/t3-playground-permitido.png)
 
-## Próximas evoluções (Trabalho 4)
+## Evoluções futuras
 
-Versão final do app, com a diferenciação entre responsável do órgão e adotante e a revisão geral do projeto.
+- Diferenciação entre responsável do órgão e adotante (visão pública somente leitura dos animais disponíveis);
+- Upload de fotos dos animais, busca e filtros;
+- Publicação nas lojas Android e iOS.
 
 ## Observações conhecidas
 
-- A diferenciação de perfis entre responsável do órgão e adotante ainda não existe (prevista para o Trabalho 4): todo usuário autenticado gerencia os próprios pets.
+- A diferenciação de perfis entre responsável do órgão e adotante ainda não existe: todo usuário autenticado gerencia os próprios pets.
 - Sem conexão, o Firestore enfileira a escrita; o app interrompe a espera após 15 segundos e avisa o usuário, mas a operação pode ser aplicada quando a conexão voltar.
 - O pacote firebase_auth não roda no target Windows desktop; use Chrome ou Android para testar o fluxo de autenticação.
